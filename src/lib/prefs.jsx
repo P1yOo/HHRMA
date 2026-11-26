@@ -19,15 +19,8 @@ const saveJson = (key, val) => {
 const PrefsCtx = createContext(null)
 
 export function PrefsProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    const saved = readStr('hhrma_theme', '')
-    if (saved === 'dark' || saved === 'light') return saved
-    return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
-  const [lang, setLang] = useState(() => {
-    const saved = readStr('hhrma_lang', 'id')
-    return saved === 'en' ? 'en' : 'id'
-  })
+  const [theme, setTheme] = useState(() => (readStr('hhrma_theme', 'light') === 'dark' ? 'dark' : 'light'))
+  const [lang, setLang] = useState(() => (readStr('hhrma_lang', 'en') === 'id' ? 'id' : 'en'))
   const [savedIds, setSavedIds] = useState(() => readJson('hhrma_saved', []))
   const [hiddenIds, setHiddenIds] = useState(() => readJson('hhrma_hidden', []))
   const [lastHidden, setLastHidden] = useState(null)
