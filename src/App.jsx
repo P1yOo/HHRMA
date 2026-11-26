@@ -311,35 +311,53 @@ function HiddenNotice() {
 
 function JobRow({ j }) {
   const { lang, t, savedIds, toggleSave, hideJob } = usePrefs()
+  const [applyOpen, setApplyOpen] = useState(false)
   const isSaved = savedIds.includes(j.id)
   return (
-    <article className="row">
-      <Link to={`/lowongan/${j.slug}`} className="row-link">
-        <div className="mono">{initials(j.hotel)}</div>
-        <div className="row-main">
-          <h3>{j.title}{j.is_featured && <b className="pill pill-sea">{t.job.featured}</b>}</h3>
-          <p>{j.hotel}, {j.area}</p>
-          <div className="tags">
-            <span className="pill">{t.levels[j.experience_level]}</span>
-            <span className="pill">{t.types[j.job_type]}</span>
-            <span className="pill">{j.department}</span>
+    <>
+      <article className="card">
+        <div className="card-top">
+          <Link to={`/lowongan/${j.slug}`} className="mono card-logo" aria-label={`${j.title} - ${j.hotel}`}>
+            {initials(j.hotel)}
+          </Link>
+          <div className="card-actions">
+            <button type="button" className={`act-btn ${isSaved ? 'on' : ''}`} aria-pressed={isSaved} aria-label={isSaved ? t.job.saved : t.job.save} title={isSaved ? t.job.saved : t.job.save} onClick={() => toggleSave(j.id)}>
+              <span>{isSaved ? t.job.saved : t.job.save}</span>
+              <IconBookmark filled={isSaved} />
+            </button>
+            <button type="button" className="act-btn mute" aria-label={t.job.hide} title={t.job.hide} onClick={() => hideJob(j.id, j.title)}>
+              <IconEyeOff />
+            </button>
           </div>
         </div>
-        <div className="row-side">
-          <strong>{formatSalary(j, lang)}</strong>
-          <small>{formatAgo(j.posted_at, lang)}</small>
+        <Link to={`/lowongan/${j.slug}`} className="card-body">
+          <div className="card-meta">
+            <strong>{j.hotel}</strong>
+            <small>{formatAgo(j.posted_at, lang)}</small>
+          </div>
+          <h3>
+            <span>{j.title}</span>
+            {j.is_featured && <b className="pill pill-sea">{t.job.featured}</b>}
+          </h3>
+          <div className="tags">
+            <span className="pill">{t.types[j.job_type]}</span>
+            <span className="pill">{t.levels[j.experience_level]}</span>
+            <span className="pill">{j.department}</span>
+          </div>
+        </Link>
+        <div className="card-foot">
+          <div className="card-pay">
+            <strong>{formatSalary(j, lang)}</strong>
+            <small>{j.area}</small>
+          </div>
+          <button type="button" className="btn card-apply" onClick={() => setApplyOpen(true)}>
+            <IconSend />
+            <span>{t.detail.applyNow}</span>
+          </button>
         </div>
-      </Link>
-      <div className="row-actions">
-        <button type="button" className={`act-btn ${isSaved ? 'on' : ''}`} aria-pressed={isSaved} aria-label={isSaved ? t.job.saved : t.job.save} title={isSaved ? t.job.saved : t.job.save} onClick={() => toggleSave(j.id)}>
-          <IconBookmark filled={isSaved} />
-          <span className="act-txt">{isSaved ? t.job.saved : t.job.save}</span>
-        </button>
-        <button type="button" className="act-btn mute" aria-label={t.job.hide} title={t.job.hide} onClick={() => hideJob(j.id, j.title)}>
-          <IconEyeOff />
-        </button>
-      </div>
-    </article>
+      </article>
+      {applyOpen && <ApplySheet job={j} onClose={() => setApplyOpen(false)} />}
+    </>
   )
 }
 
@@ -351,7 +369,7 @@ function JobList({ jobs, layout }) {
   })
   return <div className="list">{out}</div>
 }
-const Skeleton = () => <div className="list">{[0, 1, 2, 3].map(i => <div key={i} className="row sk" />)}</div>
+const Skeleton = () => <div className="list">{[0, 1, 2, 3, 4, 5].map(i => <div key={i} className="card sk" />)}</div>
 
 function Home() {
   const nav = useNavigate()
@@ -398,7 +416,7 @@ function Home() {
     <section className="band b-ground"><div className="wrap sec">
       <div className="sec-h"><h2>{t.home.latest}</h2><Link to="/lowongan" className="link">{t.home.viewAll}</Link></div>
       <HiddenNotice />
-      {visibleJobs ? <JobList jobs={visibleJobs.slice(0, 5)} layout={layout} /> : <Skeleton />}
+      {visibleJobs ? <JobList jobs={visibleJobs.slice(0, 6)} layout={layout} /> : <Skeleton />}
       <Link to="/lowongan" className="btn btn-soft more"><IconBriefcase /><span>{t.home.viewAllBtn}</span></Link>
     </div></section>
     <section className="band b-white"><div className="wrap sec how"><h2>{t.home.howTitle}</h2>

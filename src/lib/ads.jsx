@@ -12,7 +12,8 @@ import { usePrefs } from './prefs'
    ===================================================================== */
 export const defaultPolicy = ({ page, isMobile }) => ({
   density: 'balanced',
-  feedEvery: 4, maxFeed: 3,
+  feedEvery: page === 'home' ? (isMobile ? 4 : 3) : 6,
+  maxFeed: 1,
   sidebar: !isMobile,
   sticky: page !== 'detail' || !isMobile,   // detail di mobile sudah punya bar "Lamar"
   stickyDelayMs: 4000,
