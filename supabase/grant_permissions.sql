@@ -1,3 +1,8 @@
+-- Add demographic columns if table already exists
+ALTER TABLE experiment_sessions ADD COLUMN IF NOT EXISTS respondent_name VARCHAR(100);
+ALTER TABLE experiment_sessions ADD COLUMN IF NOT EXISTS respondent_age INT;
+ALTER TABLE experiment_sessions ADD COLUMN IF NOT EXISTS respondent_job VARCHAR(100);
+
 -- Grant privileges and enable RLS policies for Anon role in Supabase
 -- Run this in Supabase SQL Editor:
 

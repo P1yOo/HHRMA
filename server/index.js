@@ -15,6 +15,9 @@ app.use(express.json({ limit: '10mb' }));
  */
 app.post('/api/experiment/session', async (req, res) => {
   const {
+    respondent_name,
+    respondent_age,
+    respondent_job,
     user_agent,
     device_category,
     viewport_width,
@@ -29,13 +32,17 @@ app.post('/api/experiment/session', async (req, res) => {
     if (hasDb()) {
       const query = `
         INSERT INTO experiment_sessions (
-          session_id, user_agent, device_category, viewport_width, viewport_height,
+          session_id, respondent_name, respondent_age, respondent_job,
+          user_agent, device_category, viewport_width, viewport_height,
           device_pixel_ratio, latin_square_order
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7)
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
         RETURNING *;
       `;
       const values = [
         sessionId,
+        respondent_name || null,
+        respondent_age ? Number(respondent_age) : null,
+        respondent_job || null,
         user_agent || null,
         device_category,
         viewport_width,
@@ -53,6 +60,9 @@ app.post('/api/experiment/session', async (req, res) => {
   // Fallback in-memory
   const session = {
     session_id: sessionId,
+    respondent_name,
+    respondent_age,
+    respondent_job,
     user_agent,
     device_category,
     viewport_width,

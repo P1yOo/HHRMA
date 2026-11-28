@@ -31,6 +31,14 @@ export function ExperimentApp() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeJobDetail, setActiveJobDetail] = useState(null); // null means showing list, object means showing detail
 
+  // Respondent Identity Form State
+  const [respondent, setRespondent] = useState({
+    name: '',
+    age: '',
+    job: ''
+  });
+  const [formError, setFormError] = useState('');
+
   // Per-task timing & reminder state
   const isRunning = phase === 'RUNNING';
   const taskStartedAtRef = useRef(null);
@@ -61,8 +69,24 @@ export function ExperimentApp() {
   const activeTarget = EXPERIMENT_TARGETS[currentLevelIdx] || EXPERIMENT_TARGETS[0];
   const activeDensity = densitySequence[currentLevelIdx] ?? 10;
 
-  // 1. INTRO: Initialize session with Device Context & Latin Square Order
-  const initializeSession = useCallback(async () => {
+  // 1. INTRO: Initialize session with Respondent Identity & Device Context & Latin Square Order
+  const initializeSession = useCallback(async (e) => {
+    if (e) e.preventDefault();
+    setFormError('');
+
+    if (!respondent.name.trim()) {
+      setFormError('Mohon isi nama lengkap atau panggilan Anda.');
+      return;
+    }
+    if (!respondent.age || Number(respondent.age) < 15 || Number(respondent.age) > 85) {
+      setFormError('Mohon masukkan umur yang valid (contoh: 24).');
+      return;
+    }
+    if (!respondent.job.trim()) {
+      setFormError('Mohon isi profesi atau pekerjaan saat ini (contoh: Mahasiswa, Staff Front Office, Jobseeker).');
+      return;
+    }
+
     setIsSubmitting(true);
     const width = window.innerWidth;
     const height = window.innerHeight;
@@ -79,6 +103,9 @@ export function ExperimentApp() {
     setDensitySequence(parsedOrders);
 
     const sessionPayload = {
+      respondent_name: respondent.name.trim(),
+      respondent_age: parseInt(respondent.age, 10),
+      respondent_job: respondent.job.trim(),
       user_agent: userAgent,
       device_category: deviceCategory,
       viewport_width: width,
@@ -93,7 +120,7 @@ export function ExperimentApp() {
     }
     setIsSubmitting(false);
     setPhase('BRIEFING');
-  }, []);
+  }, [respondent]);
 
   // 2. Transition from BRIEFING to RUNNING
   const handleStartTask = () => {
@@ -209,39 +236,72 @@ export function ExperimentApp() {
 
     return (
       <div className="exp-container">
-        {/* Intro Modal */}
+        {/* Intro Modal with Respondent Identification */}
         {phase === 'INTRO' && (
           <div className="exp-modal-backdrop">
             <div className="exp-modal-card">
               <div className="exp-badge">Usability Study · Ad Density</div>
               <h2 className="exp-title">Eksperimen Interaksi Portal Lowongan Kerja</h2>
               <p className="exp-desc">
-                Selamat datang! Dalam eksperimen ini Anda diminta menyelesaikan <strong>3 tugas pencarian lowongan kerja</strong> dengan variasi tata letak iklan yang berbeda.
+                Selamat datang! Dalam eksperimen ini Anda diminta menyelesaikan <strong>3 tugas pencarian lowongan kerja</strong> dengan variasi tata letak iklan yang berbeda untuk evaluasi sistem kecerdasan buatan (Fuzzy Inference System).
               </p>
-              <div className="exp-target-box">
-                <div className="exp-target-row">
-                  <span className="exp-target-label">Jumlah Tugas:</span>
-                  <span className="exp-target-val">3 Tingkat (Level)</span>
+
+              <form onSubmit={initializeSession} className="exp-identity-form">
+                <div className="exp-form-header">
+                  <strong>Identitas Responden</strong>
+                  <small>Data digunakan untuk keperluan validasi dataset usability.</small>
                 </div>
-                <div className="exp-target-row">
-                  <span className="exp-target-label">Estimasi Waktu:</span>
-                  <span className="exp-target-val">~3-5 Menit</span>
+
+                {formError && <div className="exp-error">{formError}</div>}
+
+                <div className="exp-field">
+                  <label htmlFor="resp_name">Nama Lengkap / Panggilan *</label>
+                  <input
+                    id="resp_name"
+                    type="text"
+                    required
+                    placeholder="Contoh: Adrian P."
+                    value={respondent.name}
+                    onChange={(e) => setRespondent((prev) => ({ ...prev, name: e.target.value }))}
+                  />
                 </div>
-                <div className="exp-target-row">
-                  <span className="exp-target-label">Tujuan Data:</span>
-                  <span className="exp-target-val">Evaluasi Ground Truth FIS</span>
+
+                <div className="exp-field-row">
+                  <div className="exp-field" style={{ flex: '0 0 110px' }}>
+                    <label htmlFor="resp_age">Umur *</label>
+                    <input
+                      id="resp_age"
+                      type="number"
+                      min="15"
+                      max="85"
+                      required
+                      placeholder="Contoh: 23"
+                      value={respondent.age}
+                      onChange={(e) => setRespondent((prev) => ({ ...prev, age: e.target.value }))}
+                    />
+                  </div>
+                  <div className="exp-field" style={{ flex: 1 }}>
+                    <label htmlFor="resp_job">Pekerjaan / Profesi Saat Ini *</label>
+                    <input
+                      id="resp_job"
+                      type="text"
+                      required
+                      placeholder="Contoh: Mahasiswa / Front Office Staff"
+                      value={respondent.job}
+                      onChange={(e) => setRespondent((prev) => ({ ...prev, job: e.target.value }))}
+                    />
+                  </div>
                 </div>
-              </div>
-              <p className="exp-desc" style={{ fontSize: '0.85rem' }}>
-                Perangkat dan resolusi layar Anda akan dideteksi secara otomatis untuk memastikan pengukuran akurat.
-              </p>
-              <button
-                className="exp-btn-primary"
-                onClick={initializeSession}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'Menyiapkan Sesi...' : 'Mulai Eksperimen'}
-              </button>
+
+                <button
+                  type="submit"
+                  className="exp-btn-primary"
+                  style={{ width: '100%', marginTop: '6px' }}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Menyiapkan Sesi...' : 'Lanjut ke Instruksi Tugas'}
+                </button>
+              </form>
             </div>
           </div>
         )}

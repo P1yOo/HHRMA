@@ -6,7 +6,7 @@ export function BriefingModal({ level, totalLevels, targetJob, onStart }) {
       <div className="exp-modal-card">
         <div className="exp-badge">Tugas Usability {level} dari {totalLevels}</div>
         <h2 className="exp-title">Instruksi Pencarian Lowongan</h2>
-        
+
         <p className="exp-desc">
           Silakan cari lowongan kerja spesifik berikut pada halaman daftar lowongan:
         </p>
@@ -31,14 +31,14 @@ export function BriefingModal({ level, totalLevels, targetJob, onStart }) {
         </div>
 
         <div className="exp-note">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
           <span>
             Waktu stopwatch baru mulai berjalan saat Anda menekan tombol di bawah. Silakan cari kartu lowongan target di daftar, <strong>klik kartu lowongan untuk membuka halaman detail</strong>, lalu <strong>klik tombol "Apply Now" pada halaman detail</strong> untuk menyelesaikan tugas!
           </span>
         </div>
 
         <button className="exp-btn-primary" onClick={onStart}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3" /></svg>
           Mulai Tugas Sekarang
         </button>
       </div>
@@ -113,7 +113,7 @@ export function MicroSurveyModal({ level, adDensity, onSubmit }) {
 
         <button className="exp-btn-primary" onClick={handleSubmit}>
           Lanjut ke Tahap Berikutnya
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6" /></svg>
         </button>
       </div>
     </div>
@@ -144,9 +144,9 @@ export function ReminderModal({ onDismiss }) {
           Buka halaman detail kartu lowongan target, lalu klik tombol "Apply Now" pada halaman detail.
         </p>
       </div>
-      <button 
-        type="button" 
-        className="exp-reminder-toast-close" 
+      <button
+        type="button"
+        className="exp-reminder-toast-close"
         onClick={onDismiss}
         aria-label="Tutup pemberitahuan"
       >
@@ -181,6 +181,17 @@ export function FinalPreferenceModal({ onSubmit }) {
           Manakah tampilan rasio iklan yang paling nyaman dan dapat Anda toleransi?
         </p>
 
+        <div className="exp-tradeoff-notice">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
+          <div>
+            <strong>Catatan Pertimbangan Monetisasi vs Pengalaman Pengguna:</strong>
+            <p>
+              Iklan merupakan sumber daya utama agar layanan pencarian kerja HHRMA Hotel Bali dapat terus beroperasi secara gratis bagi seluruh pencari kerja. Namun, kenyamanan dan kemudahan eksplorasi Anda tetap menjadi prioritas utama kami.
+              Pilihlah rasio yang menurut Anda memberikan <strong>keseimbangan paling ideal antara toleransi Anda terhadap iklan dan keberlanjutan operasional platform</strong>.
+            </p>
+          </div>
+        </div>
+
         {error && <div className="exp-error">{error}</div>}
 
         <div className="exp-preference-grid">
@@ -193,7 +204,7 @@ export function FinalPreferenceModal({ onSubmit }) {
               <span className="ratio-tag">10% Iklan</span>
             </div>
             <p className="exp-pref-desc">
-              Jumlah iklan minimal (~1-2 slot per 20 lowongan). Sangat sedikit interupsi saat scrolling.
+              Jumlah iklan sangat minim (~1-2 slot per 20 lowongan). Interupsi scrolling paling rendah, namun kontribusi keberlanjutan monetisasi platform minim.
             </p>
             <div className="exp-pref-radio">
               <input
@@ -212,11 +223,11 @@ export function FinalPreferenceModal({ onSubmit }) {
             onClick={() => setSelectedDensity(20)}
           >
             <div className="exp-pref-header">
-              <span className="ratio-title">Kepadatan Sedang</span>
+              <span className="ratio-title">Kepadatan Seimbang</span>
               <span className="ratio-tag">20% Iklan</span>
             </div>
             <p className="exp-pref-desc">
-              Jumlah iklan seimbang (~4 slot per 20 lowongan). Iklan terdistribusi teratur di sela-sela lowongan.
+              Jumlah iklan proporsional (~4 slot per 20 lowongan). Menjaga kenyamanan membaca lowongan kerja sekaligus mendukung operasional portal tetap gratis.
             </p>
             <div className="exp-pref-radio">
               <input
@@ -239,7 +250,7 @@ export function FinalPreferenceModal({ onSubmit }) {
               <span className="ratio-tag">30% Iklan</span>
             </div>
             <p className="exp-pref-desc">
-              Jumlah iklan intensif (~6 slot per 20 lowongan). Lebih banyak konten sponsor yang muncul.
+              Jumlah iklan intensif (~6 slot per 20 lowongan). Mendukung monetisasi maksimal platform, namun memerlukan toleransi visual scrolling lebih tinggi.
             </p>
             <div className="exp-pref-radio">
               <input

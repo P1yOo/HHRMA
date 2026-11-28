@@ -1,5 +1,8 @@
 CREATE TABLE IF NOT EXISTS experiment_sessions (
     session_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    respondent_name VARCHAR(100),
+    respondent_age INT,
+    respondent_job VARCHAR(100),
     user_agent TEXT,
     device_category VARCHAR(20) NOT NULL,
     viewport_width INT NOT NULL,
