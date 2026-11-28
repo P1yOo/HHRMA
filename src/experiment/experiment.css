@@ -635,10 +635,34 @@
     max-height: 90vh;
     padding: 20px 16px;
   }
+  /* Dock target badge at top bar on mobile so bottom buttons are 100% unobstructed */
   .exp-floating-badge {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+    position: fixed;
+    top: calc(60px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    z-index: 30; /* below top header z-index (35) */
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--bd, #cbd5e1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     justify-content: space-between;
+    animation: toastSlideInTop 0.25s ease;
+  }
+  .exp-badge-target {
+    font-size: 0.85rem;
+  }
+  .exp-badge-sub {
+    font-size: 0.65rem;
+  }
+  .exp-badge-timer {
+    padding: 2px 8px;
+    font-size: 0.82rem;
+  }
+  /* Shift reminder toast below the docked target badge */
+  .exp-reminder-toast {
+    top: calc(118px + env(safe-area-inset-top, 0px));
   }
 }
