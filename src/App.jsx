@@ -4,6 +4,7 @@ import { AREAS, DEPTS, LEVELS, getJob, listJobs, listJobsPage, submitApplication
 import { AdProvider, AdSlot, useAdLayout } from './lib/ads'
 import { formatAgo, formatSalary } from './lib/i18n'
 import { PrefsProvider, usePrefs } from './lib/prefs'
+import { ExperimentApp } from './experiment/ExperimentApp'
 
 const PAGE_SIZE = 10
 const useJobs = f => {
@@ -682,6 +683,7 @@ function Shell() {
           <Route path="/lowongan" element={<Listings />} />
           <Route path="/lowongan/:slug" element={<Detail />} />
           <Route path="/submit-job" element={<SubmitJob />} />
+          <Route path="/experiment" element={<ExperimentApp />} />
         </Routes>
       </main>
       <footer className="foot">

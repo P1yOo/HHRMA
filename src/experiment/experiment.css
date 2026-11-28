@@ -1,0 +1,534 @@
+/* Experiment CSS & Modals Styling */
+
+.exp-container {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  position: relative;
+}
+
+/* Floating Target Badge */
+.exp-floating-badge {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 14px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  backdrop-filter: blur(10px);
+  animation: slideInUp 0.3s ease;
+}
+
+.exp-badge-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-badge-sub {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.exp-badge-target {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.exp-badge-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--hover-bg, #f1f5f9);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* Modal System */
+.exp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.exp-modal-card {
+  background: var(--surface, #ffffff);
+  color: var(--navy, #0f172a);
+  border: 1px solid var(--bd, #e2e8f0);
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 540px;
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: zoomIn 0.25s ease-out;
+  box-sizing: border-box;
+}
+
+.exp-modal-card.wide {
+  max-width: 860px;
+}
+
+.exp-badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  background: var(--brand-glow, rgba(14, 165, 233, 0.12));
+  color: var(--brand, #0284c7);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exp-badge.success {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.exp-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.exp-desc {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.exp-target-box {
+  background: var(--hover-bg, #f8fafc);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-target-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+
+.exp-target-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.exp-target-val {
+  font-weight: 600;
+}
+
+.exp-target-val.title {
+  color: var(--brand, #0284c7);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.exp-note {
+  display: flex;
+  gap: 12px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #b45309;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.dark .exp-note {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fde68a;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.exp-btn-primary {
+  background: var(--btn-grad);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.exp-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Micro Survey Likert */
+.exp-survey-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-survey-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.exp-likert-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.exp-likert-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.exp-likert-btn .num {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.exp-likert-btn .lbl {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.exp-likert-btn.active {
+  background: var(--brand, #0284c7);
+  border-color: var(--brand, #0284c7);
+  color: #ffffff;
+}
+
+.exp-likert-btn.active .lbl {
+  color: #e0f2fe;
+}
+
+/* Subtle Bottom-Left Reminder Toast */
+.exp-reminder-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 1000;
+  max-width: 360px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 4px 10px -3px rgba(245, 158, 11, 0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  backdrop-filter: blur(8px);
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exp-reminder-toast-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-reminder-toast-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exp-reminder-toast-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.exp-reminder-toast-msg {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.exp-reminder-toast-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.exp-reminder-toast-close:hover {
+  background: var(--hover-bg, #f1f5f9);
+  color: var(--text);
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(16px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .exp-reminder-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 84px; /* avoid overlap with bottom target badge on mobile */
+    max-width: none;
+  }
+}
+
+/* Final Preference Grid */
+.exp-preference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.exp-pref-card {
+  border: 2px solid var(--bd, #e2e8f0);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.2s ease;
+  background: var(--mist, #f8fafc);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.exp-pref-card:hover {
+  border-color: var(--sea, #0284c7);
+  background: var(--surface, #ffffff);
+}
+
+.exp-pref-card.selected {
+  border-color: var(--sea, #0284c7);
+  background: var(--surface, #ffffff);
+  box-shadow: 0 0 0 3px rgba(11, 107, 203, 0.2);
+}
+
+.exp-pref-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ratio-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy, #0f172a);
+  line-height: 1.25;
+}
+
+.ratio-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--sea, #0284c7);
+}
+
+.exp-pref-desc {
+  font-size: 0.82rem;
+  color: var(--mute, #64748b);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.exp-pref-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy, #0f172a);
+  padding-top: 10px;
+  border-top: 1px solid var(--bd, #e2e8f0);
+  margin-top: auto;
+  white-space: nowrap;
+}
+
+.exp-pref-radio input[type="radio"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sea, #0284c7);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.exp-pref-radio label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.exp-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+/* In-Feed Ad Banner specifically for Experiment */
+.exp-ad-card {
+  grid-column: 1 / -1;
+  background: var(--surface-grad);
+  border: 2px dashed rgba(14, 165, 233, 0.35);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.exp-ad-card:hover {
+  border-color: rgba(14, 165, 233, 0.65);
+}
+
+.exp-ad-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exp-ad-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--brand, #0284c7);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exp-ad-headline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.exp-ad-body {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.exp-ad-btn {
+  white-space: nowrap;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .exp-preference-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .exp-modal-card {
+    padding: 22px 18px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+  .exp-pref-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .exp-modal-backdrop {
+    padding: 12px;
+    align-items: flex-end; /* Mobile bottom sheet style or comfortably centered */
+  }
+  .exp-modal-card {
+    max-height: 90vh;
+    padding: 20px 16px;
+  }
+  .exp-floating-badge {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    justify-content: space-between;
+  }
+}
