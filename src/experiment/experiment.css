@@ -329,12 +329,26 @@
   }
 }
 
+@keyframes toastSlideInTop {
+  from {
+    transform: translateY(-20px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
 @media (max-width: 768px) {
   .exp-reminder-toast {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    bottom: auto;
     left: 16px;
     right: 16px;
-    bottom: 84px; /* avoid overlap with bottom target badge on mobile */
     max-width: none;
+    box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.2), 0 4px 12px -2px rgba(245, 158, 11, 0.2);
+    animation: toastSlideInTop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
