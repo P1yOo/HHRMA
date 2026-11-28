@@ -10,8 +10,8 @@
 /* Floating Target Badge */
 .exp-floating-badge {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  left: 24px;
   z-index: 999;
   background: var(--card-bg, #ffffff);
   border: 1px solid var(--border);
